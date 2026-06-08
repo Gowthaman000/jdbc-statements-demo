@@ -79,6 +79,23 @@ public class cstmt_call_procedure {
 		catch (ClassNotFoundException | SQLException e) {
 			e.printStackTrace();
 		}
+		finally {
+			if(c_stmt!=null) {
+				try {
+					c_stmt.close();
+				}
+				catch(SQLException e){
+					e.printStackTrace();
+				}
+			}
+			if(con!=null) {
+				try {
+					con.close();
+				}
+				catch(SQLException e) {
+					e.printStackTrace();
+				}
+			}
+		}
 	}
-
 }
